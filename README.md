@@ -9,6 +9,8 @@
 You do **not** need to install npm packages or run a build step to use this plugin immediately. It is packaged with pre-compiled, standalone production code ready for Figma.
 
 ### How to Install:
+Download this repository with **Code → Download ZIP**, then extract it. Keep `manifest.json`, `code.js`, and `ui.html` together in the extracted folder.
+
 1. Open the **Figma Desktop App** (or Figma Web with the desktop agent running).
 2. In any design file, open the top-left Figma menu:
    - Go to **Plugins** > **Development** > **Import plugin from manifest...**
@@ -80,10 +82,16 @@ The Cartesian coordinates $(x_i, y_i)$ on the curve (with center $(C_x, C_y)$) a
 
 ### 3. Affine Matrix & Anchor Point Compensation
 In Figma, a node's local origin $(0, 0)$ is its top-left corner. To rotate a glyph around its baseline center $(a_x, a_y)$:
-$$\begin{pmatrix} t_x \\ t_y \end{pmatrix} = \begin{pmatrix} x_i \\ y_i \end{pmatrix} - \begin{pmatrix} \cos \phi & -\sin \phi \\ \sin \phi & \cos \phi \end{pmatrix} \begin{pmatrix} a_x \\ a_y \end{pmatrix}$$
+
+```math
+\begin{pmatrix} t_x \\ t_y \end{pmatrix} = \begin{pmatrix} x_i \\ y_i \end{pmatrix} - \begin{pmatrix} \cos \phi & -\sin \phi \\ \sin \phi & \cos \phi \end{pmatrix} \begin{pmatrix} a_x \\ a_y \end{pmatrix}
+```
 
 The final 2×3 relative transform matrix applied to each character is:
-$$\mathbf{M} = \begin{bmatrix} \cos \phi & -\sin \phi & t_x \\ \sin \phi & \cos \phi & t_y \end{bmatrix}$$
+
+```math
+\mathbf{M} = \begin{bmatrix} \cos \phi & -\sin \phi & t_x \\ \sin \phi & \cos \phi & t_y \end{bmatrix}
+```
 
 ---
 
